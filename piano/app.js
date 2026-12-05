@@ -43,6 +43,10 @@ function readyAudio() {
   return ctx;
 }
 const practiceVolume = document.getElementById('practice-volume');
+function practiceVolumeGain() {
+  const position = Number(practiceVolume.value);
+  return position === 0 ? 0 : 10 ** ((position - 100) * 0.6 / 20);
+}
 const updatePracticeVolume = () => {
   const value = practiceVolume.value + '%';
   practiceVolume.setAttribute('aria-valuetext', value);
@@ -54,7 +58,7 @@ function voice(note, velocity, example) {
   if (!audio) return null;
   const t = audio.currentTime, hz = 440 * 2 ** ((note-69)/12), v = velocity/127;
   const gain = audio.createGain();
-  gain.gain.value=example ? 1 : Number(practiceVolume.value)/100;
+  gain.gain.value=example ? 1 : practiceVolumeGain();
   gain.connect(master);
   const oscillators=[];
   let remaining=3;
