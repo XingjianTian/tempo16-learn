@@ -12,6 +12,7 @@ globalThis.WebVolume = (() => {
 
   function gain() {
     const position = slider.valueAsNumber;
+    if (position > 100) return position / 100;
     return position === 0 ? 0 : 10 ** ((position - 100) * 0.6 / 20);
   }
 

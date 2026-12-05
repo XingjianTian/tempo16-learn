@@ -5,7 +5,7 @@
 <title>把打击垫当作钢琴 · TempoPAD C16</title>
 <link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="style.css">
 <script src="song-import.js" defer></script>
-<script src="../web-volume.js?v=2" defer></script>
+<script src="../web-volume.js?v=3" defer></script>
 <script src="app.js" defer></script>
 <script src="song.js" defer></script>
 </head>
@@ -44,7 +44,7 @@
 <label for="exercise">选择练习</label><select id="exercise"><option value="map">01　认音 · 从低 Do 到高 Do</option><option value="melody">02　模唱 · 弹回一句旋律</option><option value="chords">03　和弦 · 三个音一起响</option><option value="hands">04　双手 · 左手低音托住旋律</option><option value="sixteen">05　整句 · 四小节十六拍</option></select>
 <h3 id="ex-title"></h3><p id="ex-instruction"></p>
 <ol id="score" aria-label="乐句与当前进度"></ol>
-<p class="web-volume"><label for="web-volume">网页总音量</label> <input type="range" id="web-volume" min="0" max="100" value="35"> <output id="web-volume-value" for="web-volume">35%</output> <button id="web-mute" type="button" aria-pressed="false">全页静音</button></p><div class="transport"><button id="demo" type="button">听示范</button><button id="song-original" type="button" hidden>听原音高</button><button id="restart" type="button">重新练习</button></div>
+<p class="web-volume"><label for="web-volume">网页总音量</label> <input type="range" id="web-volume" min="0" max="200" value="35"> <output id="web-volume-value" for="web-volume">35%</output> <button id="web-mute" type="button" aria-pressed="false">全页静音</button></p><div class="transport"><button id="demo" type="button">听示范</button><button id="song-original" type="button" hidden>听原音高</button><button id="restart" type="button">重新练习</button></div>
 <details id="song-notes" hidden><summary>对照原谱、和弦提示与实际按垫</summary><div id="song-note-table"></div></details>
 <p class="result" id="feedback" role="status"></p>
 <details><summary>手指怎么放？</summary><p id="fingers"></p></details>
