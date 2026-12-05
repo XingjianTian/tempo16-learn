@@ -42,12 +42,19 @@ function readyAudio() {
   if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
   return ctx;
 }
-function voice(note, velocity) {
+const practiceVolume = document.getElementById('practice-volume');
+const updatePracticeVolume = () => {
+  const value = practiceVolume.value + '%';
+  practiceVolume.setAttribute('aria-valuetext', value);
+  document.getElementById('practice-volume-value').value = value;
+};
+practiceVolume.addEventListener('input', updatePracticeVolume);
+function voice(note, velocity, example) {
   const audio = readyAudio();
   if (!audio) return null;
   const t = audio.currentTime, hz = 440 * 2 ** ((note-69)/12), v = velocity/127;
   const gain = audio.createGain();
-  gain.gain.value=1;
+  gain.gain.value=example ? 1 : Number(practiceVolume.value)/100;
   gain.connect(master);
   const oscillators=[];
   let remaining=3;
@@ -93,7 +100,7 @@ function stopNotes() { for(const id of [...active.keys()])release(id,true); }
 function play(id,note,velocity=90,example=false) {
   if(!example && demoRunning)stopDemo();
   release(id,true);
-  active.set(id,{note,end:voice(note,velocity)});
+  active.set(id,{note,end:voice(note,velocity,example)});
   if(id.startsWith('midi/'))byId('midi-msg').textContent='真机输入 · '+label(note)+' · MIDI '+note+' · 力度 '+velocity+' / 127';
   drawHeld();
   if(!example)checkNotes();

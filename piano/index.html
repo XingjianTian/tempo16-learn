@@ -37,7 +37,7 @@
 <div id="pad-grid" role="group" aria-label="16 块可弹奏琴垫，从左下角向右升高半音"></div>
 <div id="piano-strip" aria-hidden="true"></div><output id="held" aria-live="off">当前按音 · —</output>
 <p class="tip">点按、触摸或按垫右上角的电脑键。外框提示下一步；深蓝表示正在发声。网页八度按钮只移动本图，真机请同步按 OCT− / OCT＋。</p>
-<div class="connect"><button id="connect" type="button">使用 USB 真机</button><p id="midi-msg" role="status">默认可在网页练习。使用 C16 时，建议在 Chrome 或 Edge 打开并允许 MIDI 输入。</p></div>
+<p><label for="practice-volume">跟弹音量</label> <input type="range" id="practice-volume" min="0" max="100" value="35" aria-valuetext="35%"> <output id="practice-volume-value" for="practice-volume">35%</output></p><div class="connect"><button id="connect" type="button">使用 USB 真机</button><p id="midi-msg" role="status">默认可在网页练习。使用 C16 时，建议在 Chrome 或 Edge 打开并允许 MIDI 输入。</p></div>
 </div>
 <div class="lesson"><p class="eyebrow">LISTEN &amp; PLAY</p><h2>跟着弹</h2>
 <label for="exercise">选择练习</label><select id="exercise"><option value="map">01　认音 · 从低 Do 到高 Do</option><option value="melody">02　模唱 · 弹回一句旋律</option><option value="chords">03　和弦 · 三个音一起响</option><option value="hands">04　双手 · 左手低音托住旋律</option><option value="sixteen">05　整句 · 四小节十六拍</option></select>
