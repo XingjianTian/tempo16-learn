@@ -4,7 +4,8 @@ globalThis.WebVolume = (() => {
   const key = 'tempo16-web-volume';
   const slider = document.getElementById('web-volume');
   const readout = document.getElementById('web-volume-value');
-  let output;
+  const mute = document.getElementById('web-mute');
+  let output, previousLevel = 35;
   try {
     slider.value = localStorage.getItem(key) ?? slider.value;
   } catch {}
@@ -17,12 +18,28 @@ globalThis.WebVolume = (() => {
   function update() {
     readout.value = slider.value + '%';
     slider.setAttribute('aria-valuetext', readout.value);
-    if (output) output.gain.setTargetAtTime(gain(), output.context.currentTime, 0.015);
+    const level = gain();
+    mute.textContent = level === 0 ? '恢复网页声音' : '全页静音';
+    mute.setAttribute('aria-pressed', String(level === 0));
+    if (!output) return;
+    const now = output.context.currentTime;
+    output.gain.cancelScheduledValues(now);
+    if (level === 0) output.gain.setValueAtTime(0, now);
+    else output.gain.setTargetAtTime(level, now, 0.015);
   }
 
   slider.addEventListener('input', () => {
     update();
     try { localStorage.setItem(key, slider.value); } catch {}
+  });
+  mute.addEventListener('click', () => {
+    if (slider.valueAsNumber > 0) {
+      previousLevel = slider.valueAsNumber;
+      slider.value = 0;
+    } else {
+      slider.value = previousLevel;
+    }
+    slider.dispatchEvent(new Event('input'));
   });
   window.addEventListener('storage', event => {
     if (event.key !== key || event.newValue === null) return;
