@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能听见的乐理 · C16 练习册</title><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theory.css"></head>
+<body><div class="shell"><header><a href="../index.html">← 课程目录</a><span>TempoPAD C16 / 乐理手册</span></header><main><p id="audio-status" role="status"></p>
+<div class="intro"><p class="kicker">听觉练习　/　随课查阅</p><h1>能听见的乐理</h1><p>一段音乐有三件事可以分别听：音落在什么时候、音与音隔多远、几个音放在一起有什么感觉。每次只改一件，比较前后两遍。</p>
+<nav aria-label="手册目录"><a href="#time">拍与细分</a><a href="#pitch">音高与音程</a><a href="#harmony">和弦与听辨</a><a href="#terms">操作词典</a></nav></div>
+<section id="time"><div class="chapter"><p class="kicker">节奏　/　打鼓时用</p><h2>一小节究竟有多少下？</h2><p>在 4/4 拍里，一小节有四个四分音符的时长。把每一拍平分成四份，就得到 16 个可以落音的位置。即使只敲一次底鼓，时间也会走完这一小节。</p></div>
+<div class="lab"><div class="bar-head"><h3>同一个速度，三种密度</h3><label>速度 <select id="bpm"><option>60</option><option selected>80</option><option>100</option><option>120</option></select> BPM</label></div><div class="toggles" role="group" aria-label="选择时值"><button data-div="1" aria-pressed="true">四分音符</button><button data-div="2" aria-pressed="false">八分音符</button><button data-div="4" aria-pressed="false">十六分音符</button></div><div id="timegrid" class="timegrid" aria-label="一小节四拍的十六个时间位置"></div>
+<p id="timewords" role="status"></p><button id="timeplay" class="primary">听这一小节</button></div><p class="task"><b>动手验证</b>　选 60 BPM，用脚每秒踩一下。把示范从四分换到八分，脚维持原速，嘴里改数「一、和、二、和、三、和、四、和」。回鼓组页，把闭镲放在这八个位置上。</p></section>
+<section id="pitch"><div class="chapter"><p class="kicker">旋律　/　弹琴时用</p><h2>先听距离，再记音名</h2><p>在 C16 红灯琴键模式中，垫号每增加 1，音高升一个半音。C 到 D 是两个半音，E 到 F 是一个。MIDI 从 60 到 72 增加 12 个半音，这个距离叫八度。Live 和手册对八度的编号可能相差 1，音符数字相同就能对上。</p></div>
+<div class="lab"><h3>从中央 C 向上走</h3><label class="range">跨几个半音 <input id="interval" type="range" min="0" max="12" value="7"><output id="distance"></output></label><div id="strip" class="strip" aria-label="从 MIDI 60 到 72 的音级图"></div><p id="intervalwords" role="status"></p><button id="intervalplay" class="primary">先听 C，再听目标音</button></div>
+<p class="task"><b>在琴垫上找音阶</b>　从 C 起，大调相邻音之间依次是「全、全、半、全、全、全、半」。按 PAD 1、3、5、6、8、10、12、13，就能弹完 C 大调。下行时反着弹；试着闭眼听出最后两音 B → C 的靠近感。</p></section>
+<section id="harmony"><div class="chapter"><p class="kicker">和声　/　给旋律伴奏时用</p><h2>只挪中间的音</h2><p>把 C、E、G 合起来是 C 大三和弦。将 E 降半音到 E♭，两边保留，得到 C 小三和弦。听听两个和弦的色彩差在哪，再用同样的方法比较 F 和 Fm。</p></div>
+<div class="lab"><div class="bar-head"><h3>三和弦拆解台</h3><label>根音 <select id="root"><option value="60">C</option><option value="65">F</option><option value="67">G</option></select></label></div><div class="toggles" role="group" aria-label="选择和弦"><button data-quality="major" aria-pressed="true">大三和弦</button><button data-quality="minor" aria-pressed="false">小三和弦</button></div><div id="chordnotes" class="chordnotes"></div><p id="chordwords"></p><button class="primary" id="chordplay">先分解，再合奏</button></div>
+<div class="ear"><h3>不看提示，能听出大小调色彩吗？</h3><p>每道题随机给一个大三或小三和弦。再听一次仍是同一道题；猜过以后会显示三个音。</p><div class="row"><button id="question">出题并播放</button><button id="replay" disabled>重听</button><button data-guess="major" disabled>我听到大三</button><button data-guess="minor" disabled>我听到小三</button></div><p id="answer" role="status">准备好后再出题。</p></div>
+<details><summary>转位与和弦进行怎么用在小样里？</summary><p>C–E–G 与 E–G–C 都包含同样的三个音。把最低音移到高八度，和弦色彩相近，重心会变。要在十六垫上从 C 接到 Am，可以先按 C–E–G，再保留 C 和 E，只把 G 移到 A。唱出顶端从 G 到 A 的变化。</p><p>试着每小节换一个和弦：C（C–E–G）、Am（C–E–A）、F（C–F–A）、G（D–G–B）。乐手常用罗马数字记和弦在调里的级数。这四个和弦在 C 大调里写作 I、vi、IV、V。把这四小节复制一遍，第二轮只改变最后一个和弦的时长。</p></details>
+</section>
+<section id="terms"><div class="chapter"><p class="kicker">遇到问题时翻这里</p><h2>把界面上的词连到手上的动作</h2></div>
+<dl><dt>力度 / Velocity</dt><dd>描述按下那一下的轻重。轻敲与重敲同一垫，通常改变响度，也可能改变音色。若每下都一样，可检查固定力度是否开启。</dd>
+<dt>音长 / Note On、Note Off</dt><dd>按下和松开之间的时间决定你把一个琴音保持多久。鼓采样可能触发后播完；合成器松手以后还能响多久，由 Release 等设置决定。</dd>
+<dt>音高 / 音色</dt><dd>同一个 MIDI 60 可以让钢琴和合成器弹同一音高。声音质地的区别来自波形、滤波、包络等，去音色实验室改一次就能听见。</dd>
+<dt>移调 / Transpose</dt><dd>将一组音统一加减相同的半音数。在上次的鼓轨上，60 加 −24 等于 36，触发 808 底鼓。切回钢琴，独立的琴轨保留原音高。</dd>
+<dt>节拍量化 / Quantize</dt><dd>把已经录下的音符向拍点拉近。在军鼓靠后一点更好听时，可以只修明显失误的几下，保留其他位置与轻重。</dd>
+<dt>琶音 / Arpeggio</dt><dd>把和弦的音先后弹出来。先按「先分解，再合奏」，再在 C16 上按 PAD 1、5、8；试着先轮流按，再同时按。</dd>
+<dt>切分 / Syncopation</dt><dd>让弱拍或拍与拍之间受到强调。试着把原来第 3 拍的底鼓提前一格到「2 a」，第 3 拍留空，注意身体怎样期待那个重拍。</dd></dl></section>
+</main><footer><a href="../index.html">← 课程首页</a><a href="../piano/index.html">回钢琴页演奏 →</a><a href="https://learningmusic.ableton.com/zh-Hans/" target="_blank" rel="noopener">Ableton Learning Music ↗</a></footer></div><script src="theory.js"></script></body></html>

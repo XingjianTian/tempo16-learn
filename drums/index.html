@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从一声底鼓到一小节律动 · C16 鼓课</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="drums.css">
+<script src="drums.js" defer></script>
+</head>
+<body class="drums"><main class="shell drum-shell">
+<nav class="drum-nav" aria-label="课程导航"><a href="../index.html">← 课程首页</a><a href="../synth/index.html">合成器课 →</a></nav>
+<header class="drum-hero">
+  <p class="eyebrow">TEMPOPAD C16　/　鼓与节奏</p>
+  <h1>从一声底鼓<br>到一小节律动</h1>
+  <p>先分清“咚、啪、呲”，再把它们放进十六个格子。最后，把自己编的一小节带进 Ableton Live Lite，用 C16 打出来。</p>
+  <nav class="section-links" aria-label="本页章节"><a href="#listen">听鼓声</a><a href="#grid">编一小节</a><a href="#hands">双手跟打</a><a href="#live">带进 Live</a></nav>
+</header>
+
+<section id="listen" class="lesson-section" aria-labelledby="listen-title">
+<div class="section-intro"><p class="eyebrow">01　/　听辨音色</p><h2 id="listen-title">同一个动作，六种鼓声。</h2>
+<p>点一张卡，或按卡上的电脑键。先交替听底鼓和军鼓，再比较开镲、闭镲的尾音。蓝色图形是这段试听音频的振幅轮廓，从左到右都是 0.75 秒。</p></div>
+<div class="real-pad">
+  <div class="midi-actions"><button type="button" id="midi-connect" class="action primary">接入实体 C16</button>
+    <label><input type="checkbox" id="midi-quiet"> 真机敲击时静音</label></div>
+  <p id="midi-status" role="status">用 USB 连接后点按钮，允许 MIDI 输入，再敲左下角 PAD 1。也可以直接用下面的卡片练习。</p>
+  <p class="midi-readout" id="midi-note">音符 —　力度 —</p>
+  <details><summary>六块练习垫的位置与音符</summary><div class="detail-copy">
+  <p>从左往右、从下往上数打击垫。以原厂 CUSTOM / A 连续音符从 36 起、本例 KEYBOARD 连续音符从 60 起为参照。网页按收到的音符自动识别这两组；更改过映射时，以实时读数为准。</p>
+  <table class="pad-map"><thead><tr><th>音色</th><th>垫号</th><th>CUSTOM A</th><th>本例 KEYBOARD</th></tr></thead><tbody>
+  <tr><td>底鼓</td><td>1</td><td>36</td><td>60</td></tr><tr><td>军鼓</td><td>3</td><td>38</td><td>62</td></tr><tr><td>闭镲</td><td>7</td><td>42</td><td>66</td></tr><tr><td>开镲</td><td>11</td><td>46</td><td>70</td></tr><tr><td>拍手</td><td>4</td><td>39</td><td>63</td></tr><tr><td>嗵鼓</td><td>10</td><td>45</td><td>69</td></tr>
+  </tbody></table><p>对照 Live 的 808 Core Kit，45 对应中嗵鼓。网页用合成音示意同类音色。网页独立练习时，请关闭 Live 鼓轨监听；想听 Live 的鼓并用网页核对动作时，勾选“真机敲击时静音”。</p></div></details>
+</div>
+<fieldset class="kit-picker"><legend>选择试听鼓组</legend>
+<label><input type="radio" name="kit" value="acoustic" checked> 原声感</label>
+<label><input type="radio" name="kit" value="eight"> 808 风格</label>
+<label><input type="radio" name="kit" value="nine"> 909 风格</label></fieldset>
+<p id="kit-note" class="kit-note"></p>
+<div id="sound-cards" class="sound-cards"></div>
+<div class="ear-trial"><button id="mystery" class="action" type="button">听音猜鼓</button><span id="ear-feedback" role="status">想测测耳朵？听一个隐藏鼓声，再敲对应的实体垫或点卡片作答。</span></div>
+<p id="sound-status" class="sr" role="status"></p>
+<details><summary>这三组音色为什么听起来不一样？</summary>
+<div class="detail-copy"><p><b>原声感。</b>试着听底鼓起音的敲击、随后较低的鼓皮振动，以及军鼓的沙沙声。真实鼓组还会随敲击位置、力度和房间变化。本页用合成音近似这些层次。</p>
+<p><b>808 风格。</b>留意尾巴较长、音高下滑的底鼓，以及带金属颗粒的镲声。原版 TR-808 使用模拟电路生成声音。</p>
+<p><b>909 风格。</b>先听底鼓开头的冲击，再听明亮的镲。原版 TR-909 用模拟电路制作底鼓、军鼓等，用数字采样制作镲声。此处三组示例都由网页合成，便于直接比较。</p></div></details>
+</section>
+
+<section id="grid" class="lesson-section" aria-labelledby="grid-title">
+<div class="section-intro"><p class="eyebrow">02　/　十六步编鼓</p><h2 id="grid-title">把鼓声放到拍子里。</h2>
+<p>一小节 4/4 拍，每拍分四格。顺着每组顶上的 <b>1 e &amp; a</b> 念“<b>一、伊、安、啊</b>”。下组换成“二、伊、安、啊”。横向是时间，同一列里的鼓一起响。</p></div>
+<div class="pattern-controls"><label>练哪种节奏 <select id="pattern"><option value="backbeat">基础反拍 · Backbeat</option><option value="house">四踩 · House</option><option value="half">半拍感 · Half-time</option><option value="fill">句尾加花 · Fill</option></select></label>
+<label>速度 <input id="tempo" type="range" min="55" max="150" value="90" step="1"> <output id="bpm" for="tempo">90 BPM</output></label></div>
+<p id="pattern-note" class="kit-note"></p>
+<div class="grid-actions">
+<button id="loop" class="action primary" type="button">播放我的循环</button>
+<button id="reference" class="action" type="button">听一遍范例</button>
+<button id="challenge" class="action" type="button">清空并挑战</button>
+<button id="check" class="action" type="button">核对格子</button>
+<button id="restore" class="text-action" type="button">载入范例</button></div>
+<p class="grid-key">点格子依次切换 <b>＋ 空</b>、<b>● 正常击</b>、<b>· 轻击</b>。轻击适合做军鼓的“幽灵音”。试听格子会短响一下。</p>
+<div id="matrix" class="matrix" aria-label="十六步音序器"></div>
+<p id="grid-status" class="feedback" role="status">格子里已放好基础反拍。先听一遍，再试着移走一击。</p>
+<p class="hint">听出差别以后，换一种鼓组重播同一张谱。挑战时先听范例，再从空白谱复原；核对会告诉你哪种鼓、哪一拍需要调整。</p>
+</section>
+
+<section id="hands" class="lesson-section" aria-labelledby="hands-title">
+<div class="section-intro"><p class="eyebrow">03　/　双手协调</p><h2 id="hands-title">先稳住两只手，再加细节。</h2>
+<p>把上面的速度降到 65–75 BPM，用实体 C16 找出底鼓、军鼓和闭镲。以下以右手打镲为例，左撇子可以对调。</p></div>
+<ol class="practice-list">
+<li><b>一小节只打两种鼓。</b>嘴里匀速数“一、二、三、四”。左手在 1、3 打底鼓，在 2、4 打军鼓。反复四小节，先让每次军鼓都落在数字上。</li>
+<li><b>右手补上“和”。</b>右手在“1 和 2 和 3 和 4 和”各打一记闭镲。每个数字都让双手同时落下，每个“和”只有右手。先练两拍，再接成四拍。</li>
+<li><b>做出轻重。</b>让闭镲的“和”比数字轻。再在第 4 拍前一格（3 a）轻点军鼓，随后重打 4。听起来应是一轻一重，重音仍落在第 4 拍。</li>
+<li><b>收一个句尾。</b>连打三小节基础反拍，第 4 小节换“句尾加花”范例。数到下一小节的 1，马上回到底鼓和闭镲。能连续做两轮，再提高 5 BPM。</li>
+</ol></section>
+
+<section id="live" class="lesson-section" aria-labelledby="live-title">
+<div class="section-intro"><p class="eyebrow">04　/　Ableton Live Lite</p><h2 id="live-title">把这一小节带进 Live。</h2>
+<p>网页和 Live 各自发声。先停网页循环，在 Live 找好鼓组，再把刚才的节奏放进 MIDI 片段。</p></div>
+<ol class="practice-list">
+<li><b>装入一套鼓。</b>新建 MIDI 轨道（Mac 用 ⇧⌘T，Windows 用 Ctrl+Shift+T）。在左侧浏览器打开 <strong>Drums</strong>，把一套含声音的鼓组预设拖到轨道。鼠标点 Drum Rack 鼓垫的小试听按钮，直到能从电脑听到底鼓和军鼓。空的 Drum Rack 需要先装样本。</li>
+<li><b>让真机敲到正确的垫。</b>在设置 <strong>Link, Tempo &amp; MIDI</strong> 打开 C16 输入端口的 <strong>Track</strong>。轨道输入选 C16 或 All Ins，通道选 All Channels，监听选 Auto 并点亮轨道录音准备键。敲 C16，观察 Drum Rack 上哪块垫闪。</li>
+<li><b>按实测音符对齐。</b>这台 C16 在已测打击垫组的底排起始垫发出 MIDI <b>60</b>。若当前鼓组的底鼓在 MIDI <b>36</b>（Live 的 C1），从 <strong>MIDI Effects → Pitch</strong> 拖一个 Pitch 到这条鼓轨的 Drum Rack <strong>左侧</strong>，设 <strong>−24 st</strong>。再敲原垫，确认底鼓垫亮。换鼓组或 PAD BANK 时先查实际音符；钢琴轨保留自己的音高。</li>
+<li><b>在 Clip 里摆一小节。</b>切到 Session View（Tab），双击这条 MIDI 轨道的空槽创建片段，打开 Loop，长度设为一小节（1.0.0）。在编辑区右键，将固定网格设为 1/16。打开画笔 B，按上图把音符画出来。先做底鼓的第 1、9 格，军鼓的第 5、13 格，再补闭镲。</li>
+<li><b>留意绘制音符的位置。</b>Clip 在轨道效果器之前送出 MIDI。若保留 <b>−24 st</b>，想让鼓组收到 36，就在 Clip 画 <b>60</b>；用 C16 实时录入同样会记录原输入音高。若想在 Drum Rack 的实际鼓名行（如 36）直接画，先关掉这条轨上的 Pitch，播放时保持关闭。播放片段并确认底鼓、军鼓的发声位置。</li>
+<li><b>录下强弱。</b>在音符编辑器的 Velocity 区把“轻击”对应音符往下拖，播放比较。想录手打时，重开所需的 Pitch，给轨道录音准备，点一个空槽的圆形录音键。录一小节后点同一槽的启动按钮循环试听。</li>
+</ol>
+<details><summary>格子位置如何换成 Live 的拍号？</summary><div class="detail-copy"><p>Live 用“小节.拍.十六分位置”表示时间。第 1 格是 <b>1.1.1</b>，第 5 格是 <b>1.2.1</b>，第 9 格是 <b>1.3.1</b>，第 13 格是 <b>1.4.1</b>。第 8 格是第二拍的最后一个十六分音符，即 <b>1.2.4</b>。</p><p><a href="../theory/index.html#time">放慢速度，听每一拍怎样分成四格 →</a></p></div></details>
+</section>
+<footer class="drum-footer"><p>原厂延伸阅读　<a href="https://www.ableton.com/en/live-manual/12/instrument-drum-and-effect-racks/">Ableton 鼓架</a>　<a href="https://www.ableton.com/en/live-manual/12/editing-midi/">MIDI 片段编辑</a>　<a href="https://www.roland.com/uk/promos/roland_tr-909/">Roland 鼓机音色史</a></p><a href="../synth/index.html">下一课 · 合成器 →</a></footer>
+</main></body></html>

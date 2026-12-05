@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把四拍录成一首歌 · C16 制作工作坊</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
+</head>
+<body class="studio">
+<a class="skip-link" href="#content">跳到课程</a>
+<nav class="top" aria-label="课程导航"><a href="../index.html">← 课程首页</a><a href="../theory/index.html">基础乐理</a></nav>
+<main id="content">
+<header class="st-hero"><p class="kicker">TEMPOPAD C16　/　制作工作坊</p><h1>把四拍录成<span>一首歌。</span></h1><p class="deck">你的第一份工程只用三轨。先录一小节自己打的鼓点，再叠上钢琴与合成器，把循环展开成有开头、有结尾的八小节。</p>
+<nav class="st-links" aria-label="工作坊章节"><a href="#score">听编排</a><a href="#record">录第一轨</a><a href="#hardware">玩硬件步进</a><a href="#layers">叠三轨</a><a href="#export">导出作品</a></nav></header>
+<section id="score"><p class="kicker">01　/　互动编排</p><h2>同一个动机，谁先登场？</h2><p>每列占两小节，每行是一件乐器。点亮格子让它加入该段，点灭让它休息。先听默认版本，再试着拿掉变化段的鼓。你能听出第 7 小节的收束吗？</p>
+<div class="workbench"><div class="meter-strip"><b>八小节试听台</b><span>92 BPM · 4/4</span></div>
+<div class="score-scroll"><table id="matrix"><caption class="sr">三条轨道在四个段落的开关。按钮会读出音轨和段落。</caption><thead><tr><th scope="col">音轨</th><th scope="col">引子<small>1–2</small></th><th scope="col">主题 A<small>3–4</small></th><th scope="col">变化<small>5–6</small></th><th scope="col">收束<small>7–8</small></th></tr></thead><tbody id="lanes"></tbody></table></div>
+<div class="transport"><button id="play-score" type="button">播放八小节</button><button id="stop-score" type="button" disabled>停止</button><button id="restore-score" type="button">还原示范编排</button><output id="position" aria-live="off" aria-label="当前播放位置">待播放</output></div>
+<p id="audio-msg" class="status" role="status"></p><p class="small">蓝色格子响，白色格子休止。浏览器现场合成三种声音，用鼠标或键盘即可操作。这里的修改只影响本页。</p></div>
+<dl class="form-notes"><div><dt>1–2　引子</dt><dd>钢琴独奏。两次 C 和弦，让耳朵记住开头。</dd></div><div><dt>3–4　主题 A</dt><dd>鼓进来，钢琴从 C 换到 Am；留意军鼓的第 2、4 拍。</dd></div><div><dt>5–6　变化</dt><dd>换 F、G 和弦，合成器加入。第 6 小节后半段的踩镲更密。</dd></div><div><dt>7–8　收束</dt><dd>鼓退出；G 回到 C。最后一小节只打第一拍，让尾音自然结束。</dd></div></dl>
+</section>
+<section id="record"><p class="kicker">02　/　Live Lite 实录</p><h2>看见音符，再听它自己循环。</h2>
+<div class="call"><b>先做好三件事</b><p>把 C16 接到电脑并开机。Live 的 MIDI 输入为 C16 开启 <b>Track</b>。在一条 MIDI 轨上加载有声音的整套 <b>Drum Rack</b> 预设，设监听 <b>Auto</b>，点亮这条轨道的录音准备键 <b>Arm</b>，试打到底鼓与军鼓都能响。<a href="../drums/index.html">回顾鼓与垫位</a></p></div>
+<details class="live-reference"><summary>找出 Live 的四个录制控件</summary><ol><li>顶栏的全局量化下拉菜单，选 1 Bar。</li><li>鼓轨的红色 Arm，启用录音准备。</li><li>在已准备的轨道空槽里找小圆点，开始录入新片段。</li><li>顶栏右侧的空心圆 Session Record，用来给已有片段叠录。</li></ol><p><a href="https://www.ableton.com/en/live-manual/12/recording-new-clips/#recording-into-session-slots">查看 Ableton 原厂界面图 ↗</a></p></details>
+<ol class="steps">
+<li><h3>给双手四拍准备</h3><p>按 <kbd>Tab</kbd> 到 Session 乐段视图，找到鼓轨下的一列空格。拍号用 4/4，速度先用 80 BPM。打开节拍器，点旁边的小箭头把 <b>Count-in</b> 设为 1 Bar。把顶栏 <b>Global Launch Quantization</b> 设为 1 Bar，让片段在小节线上接入循环。</p></li>
+<li><h3>点空槽里的小圆点，听完预备拍</h3><p>先停住 Live。在已 Arm 的鼓轨中，<b>单击第一个空槽的录制圆点</b>。预备的四声只用来数拍；正式第 1 拍敲底鼓，第 2 拍敲军鼓，第 3 拍敲底鼓，第 4 拍敲军鼓。用另一只手准备切换回放。</p></li>
+<li><h3>让录制在下一小节变为回放</h3><p>在本小节结束前，点一次<b>同一片段的启动按钮</b>。最后一拍仍照打，下一条小节线起进入循环。若想录两小节，把这次点击推迟到第二小节结束前。双击已录片段打开钢琴卷帘，检查 <b>Loop</b> 开启、长度为 1 或 2 小节；放开双手，音符应继续响。</p></li>
+<li><h3>第二圈只加踩镲</h3><p>保持鼓轨 Arm，点选正在播放的片段。按顶栏 <b>Session Record</b> 开始在原循环上叠录，一拍敲两下闭镲；再按一次回到播放。听原来的底鼓和军鼓是否还在。想保留第一版，可先选中片段，用 <kbd>⌘/Ctrl</kbd> + <kbd>D</kbd> 复制到下一场景，再播放副本练习。</p></li>
+<li><h3>只把偏掉的音拉近一点</h3><p>为了听见人手的差异，录前在 <b>Edit → Record Quantization</b> 选 No Quantization。录好后双击片段，在下方音符编辑器里框选偏早或偏晚的音符，打开 <b>Edit → Quantize Settings</b>。八分踩镲选 1/8，只调起点 Start，Amount 先用 50%。比较处理前后的重拍，过硬就撤销。顶栏的启动量化决定片段何时进场；这里的音符量化决定某一击靠近哪条拍线。若版本中找不到比例设置，可在钢琴卷帘选中那一下，直接拖近目标网格。</p></li>
+</ol></section>
+<section id="hardware"><p class="kicker">03　/　C16 音序器</p><h2>一个垫位的声音，可以分布在十六步里。</h2>
+<div class="hardware"><figure><div class="hardware-pads" aria-label="C16 步进垫编号"><span>13</span><span>14</span><span>15</span><span>16</span><span>9</span><span>10</span><span>11</span><span>12</span><span>5</span><span>6</span><span>7</span><span>8</span><span>1</span><span>2</span><span>3</span><span>4</span></div><figcaption>从左下角开始数。<a href="https://25711527.s21i.faiusr.com/61/ABUIABA9GAAghJ3EvgYovciYLg.pdf#page=37">查看手册原页 ↗</a></figcaption></figure>
+<div><h3>先选音轨，再选它在哪一步响</h3>
+<ol><li>先关闭 STEP，短按 MODE 到绿色 <b>CUSTOM</b>，选择 <b>PAD BANK</b>，再选 <b>A</b>。出厂 A 组发送 MIDI 36–51；用原厂映射配常见鼓组，先确认 PAD1 是底鼓，PAD3 是军鼓。<b>CTRL BANK</b> 切换旋钮、推子等控制器的组别。</li>
+<li>短按 <b>STEP</b>，红灯亮。默认进入 PAD1 音轨，16 个键现在表示这一个音的 16 个时刻。先看已有亮灯；在空步 1、9 各点一下，得到第 1、3 拍的底鼓。亮着的一步再点就关闭。</li>
+<li>按住 <b>STEP</b> 点 <b>PAD3</b> 后松手，切到军鼓音轨。点亮步 5、13 得到第 2、4 拍的军鼓。短按 <b>PLAY</b> 播放，两条音序一起向 Live 的鼓轨发送音符。再短按可暂停。编辑过程中用单击，长按 PLAY 是清除操作。</li>
+<li>要用手打来写入硬件步进，选一份可试写的节奏，在 STEP 中短按 <b>REC</b>，见红灯闪烁后敲第一个垫。PLAY 与 REC 亮红，后续演奏进入步进记录；短按 REC 退出录入，回到步进界面。要录电脑工程，另按上节的方法启动 Live 的片段录制。</li></ol></div></div>
+<details><summary>STEP 没亮，或播放后听不到鼓？</summary><p>当前 CUSTOM 组的 16 个垫都须发送 NOTE。一个垫设成 CC 或 PC 就可能使整个组无法开启 STEP；先换回已知全是 NOTE 的组。再确认 Live 的鼓轨处于 Auto 并已 Arm，且收到的音符落在鼓组有采样的格子。普通手打录课前，先暂停硬件 PLAY 并退出 STEP。</p></details>
+</section>
+<section id="layers"><p class="kicker">04　/　分轨编配</p><h2>相同的手势，留在它自己的轨道。</h2>
+<p>用 <kbd>⌘/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> 新建 MIDI 轨，凑齐三条。在同一场景的一行放三个循环。每次只让当前弹奏的一条轨点亮 Arm，其余轨保留原片段继续播放。</p>
+<div class="tracks"><article><h3>鼓</h3><p><b>Drum Rack</b>，用实录的一小节。若沿用 KEYBOARD 模式且参考垫实际发 MIDI 60，要触发底鼓格 36，就在本轨乐器前插入 <b>Pitch −24 st</b>。若 CUSTOM A 已发 36，就旁路 Pitch 或归零。Pitch 在录制片段之后处理音符，因此卷帘中仍可能看到原输入 60。</p></article><article><h3>钢琴</h3><p><b>钢琴预设，Pitch 0</b>。用红色 KEYBOARD 模式，先单敲找到 C、E、G，再一起按下，数满两拍放开。一小节弹两次。另录 Am 的 A、C、E，或先用单音 A 代替。</p></article><article><h3>合成器</h3><p><b>合成器预设，Pitch 0</b>。先用柔和的持续音，在 F 小节按住 F，在 G 小节按住 G。第 8 小节按住 C 并松手，给余音留空。声音太满，就在钢琴换和弦时歇半拍。</p></article></div>
+<p class="call"><b>试听分工</b>　依次独听三轨，再一起听。钢琴若突然低两个八度，先检查钢琴轨的 Pitch 和 C16 的 OCT 状态。鼓若和琴同时响，检查是否两轨都在 Arm 或监听设成了 In。</p>
+</section>
+<section id="export"><p class="kicker">05　/　八小节毕业作品</p><h2>把循环摆到时间线上。</h2>
+<ol class="steps"><li><h3>搭一条看得见的时间线</h3><p>在 Session 里选中已录的鼓片段，复制；按 <kbd>Tab</kbd> 切到 Arrangement，点鼓轨第 3 小节起点并粘贴。选中它，用 <kbd>⌘/Ctrl</kbd> + <kbd>D</kbd> 重复到第 6 小节末。其余轨也从 Session 复制到时间线对应轨；小节数字是横向位置。</p></li><li><h3>按四个段落摆放乐器</h3><p>按上方试听台搭 1–2、3–4、5–6、7–8 小节。可把钢琴一小节的 C 和弦复制后，逐音改为 Am（A、C、E）、F（F、A、C）、G（G、B、D）。第 6 小节给踩镲加两下，第 7 小节让鼓停下，第 8 小节留一个 C。进阶版把每段扩成四小节，总共 16 小节，每个段落后半都留一个小变化。</p></li><li><h3>按下播放，验证真正要导出的片段</h3><p>停止 Session 的片段；若 <b>Back to Arrangement</b> 亮着，点它恢复时间线回放。从第 1 小节听到结束，确认主输出不亮红色过载。保存 Live Set 后，在 Arrangement 时间尺下选择第 1 小节开头到第 9 小节开头，共八小节。</p></li><li><h3>交付一份电脑外也能打开的声音</h3><p>选 <b>File → Export Audio/Video</b>，Rendered Track 选 <b>Main</b>（旧界面为 Master），核对 Render Start 与 Length。导出立体声 WAV，建议 44.1 kHz、24 bit。若末尾效果被截断，可把选择的终点稍往后延。在播放器中打开 WAV，听开头、变化段和最后一拍。若 Live Lite 提示保存或导出不可用，先在设置的 <b>Licenses &amp; Updates</b> 完成授权，并确认工程只用了当前版本许可的设备。</p></li></ol>
+<details open><summary>我可以交作业了吗？</summary><fieldset class="rubric"><legend>亲自完成后逐项勾选</legend>
+<label><input type="checkbox">放开 C16 后，实录鼓点能循环两遍；编辑器里能看见底鼓和军鼓的音符。</label><label><input type="checkbox">鼓、钢琴、合成器各有独立的乐器轨，独听时确实听到三种不同的声部。</label><label><input type="checkbox">全曲至少八小节。我能指出哪一段有意减少乐器，哪一段改变了节奏。</label><label><input type="checkbox">我在 Live 以外的播放器里听过 WAV，首拍完整、段落变化清楚、结尾能收住。</label></fieldset><output id="checked" aria-live="polite">已核对 0 / 4 项</output></details>
+</section>
+<footer><b>原厂操作依据</b><p><a href="https://25711527.s21i.faiusr.com/61/ABUIABA9GAAghJ3EvgYovciYLg.pdf#page=36">C16 原厂手册 · 音序器</a>　<a href="https://www.synido.cn/support/guide/">Synido 资料中心</a>　<a href="https://www.ableton.com/en/live-manual/12/recording-new-clips/">Live 12 · 录制片段</a>　<a href="https://www.ableton.com/en/live-manual/12/editing-midi/">编辑 MIDI</a>　<a href="https://www.ableton.com/en/live-manual/12/session-view/">Session 与 Arrangement</a>　<a href="https://www.ableton.com/en/live-manual/12/managing-files-and-sets/">导出音频</a>　<a href="https://help.ableton.com/hc/en-us/articles/209769925-Saving-and-exporting-are-deactivated">保存与导出授权</a></p><a href="../index.html">返回课程首页 ↑</a></footer>
+</main></body></html>

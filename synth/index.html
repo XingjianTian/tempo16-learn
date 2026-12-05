@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>音色实验室 · C16 创作课</title>
+  <link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="synth.css">
+</head>
+<body class="synth-lab">
+<header class="lab-nav"><a href="../index.html">← 课程首页</a><span>TempoPAD C16</span><a href="../studio/index.html">下一课 · 工作室 →</a></header>
+<main class="lab-main">
+  <section class="lab-hero">
+    <div><p class="eyebrow">声音设计 / SOUND DESIGN</p><h1>塑造一个音。</h1><p class="intro">同一颗打击垫，能弹出短促的拨弦，也能铺开一片长音。先听它们从哪里开始、在哪里消失，再动手调。</p></div>
+    <figure class="scope"><figcaption><span>输出示波器</span><span id="scope-state">待机</span></figcaption><canvas id="scope" width="640" height="160" aria-label="实时输出波形，横向为时间，纵向为信号振幅"></canvas><div class="scope-foot">浏览器合成 <span>OUTPUT</span></div></figure>
+  </section>
+  <nav class="section-links" aria-label="本课目录"><a href="#workbench">试听台</a><a href="#ear">音色练习</a><a href="#live">带进 Ableton</a><a href="#advanced">进阶项目</a></nav>
+  <section id="workbench" class="chapter">
+    <div class="chapter-head"><span class="eyebrow">01 / 合成器</span><h2>先让它响起来</h2><p>点「试听四音」听一遍。想边转边听，点「保持一个音」，再点一次松键，听完尾音。</p></div>
+    <div class="instrument">
+      <div class="transport">
+        <div class="patch-pick"><label for="preset">音色起点</label><select id="preset"><option value="init">原始锯齿 · 从零调音</option><option value="pluck">拨弦 · Pluck</option><option value="pad">铺底 · Pad</option><option value="bass">低音 · Bass</option><option value="lead">主奏 · Lead</option></select></div>
+        <div class="play-group"><button id="phrase" class="blue-button" type="button">▶ 试听四音</button><button id="hold" type="button" aria-pressed="false">保持一个音</button><button id="silence" type="button">停止全部</button></div>
+        <p id="audio-status" class="small" role="status">音符和声音都在本页生成，无需连接 C16。</p>
+      </div>
+      <div class="hardware">
+        <div><strong>实机演奏</strong><p>把 C16 接到电脑并开机，允许本页读取 MIDI，然后敲垫演奏当前音色。</p></div>
+        <div><button type="button" id="midi-enable" aria-pressed="false">用 C16 弹当前音色</button><p id="midi-status" role="status">实机输入未开启。也可以使用上方试听。</p><output id="midi-event" aria-label="最近一次打击垫消息">等待读取音符</output></div>
+      </div>
+      <div class="route" aria-label="声音信号依次从振荡器经过低通滤波器、音量包络到输出"><span>振荡器</span><b>→</b><span>低通滤波</span><b>→</b><span>音量包络</span><b>→</b><span>输出</span></div>
+      <div class="panels">
+        <section class="panel"><p class="eyebrow">SOURCE / FILTER</p><h3>声音有多亮？</h3><label class="select-label" for="wave">振荡器波形</label><select id="wave"><option value="sine">正弦波 · 纯净</option><option value="triangle">三角波 · 柔和</option><option value="sawtooth" selected>锯齿波 · 明亮</option><option value="square">方波 · 空心</option></select><div id="filter-controls"></div><p class="panel-tip">先选锯齿波。慢慢降低截止频率，听高频变暗。再升一点共振，扫频时会多出一层突出的鼻音。</p></section>
+        <section class="panel"><p class="eyebrow">AMPLITUDE / ADSR</p><h3>声音怎样起落？</h3><div class="env-plot"><svg viewBox="0 0 320 90" role="img" aria-label="音量包络。峰顶是起音结束，虚线是松键时刻。"><path d="M8 76H312" stroke="#b5bddc"/><path id="release-line" stroke="#929bbb" stroke-dasharray="3 4"/><path id="env-fill" fill="#d9e0ff"/><path id="env-stroke" fill="none" stroke="#2646d1" stroke-width="3"/></svg><span>按下</span><span>虚线处松键</span></div><div id="env-controls"></div><p class="panel-tip">A、D、R 是时间，S 是按住后的音量。改好包络，再触发一个新音听差异。</p></section>
+        <section class="panel"><p class="eyebrow">MOVEMENT / LFO</p><h3>让什么来回摆动？</h3><label class="select-label" for="target">低频振荡器的目标</label><select id="target"><option value="filter">截止频率 · 明暗</option><option value="pitch">音高 · 颤音</option></select><div id="lfo-controls"></div><p class="panel-tip">速度决定一秒摆动几次。先把深度从零慢慢推高；送往音高时，100 音分等于一个半音。</p></section>
+      </div>
+    </div>
+  </section>
+  <section id="ear" class="chapter">
+    <div class="chapter-head"><span class="eyebrow">02 / 听辨与复现</span><h2>把形容词调成声音</h2><p>先听目标，再用耳朵找出差别。每次只改一项，就能知道哪一个旋钮真正有用。</p></div>
+    <div class="exercises">
+      <article><p class="eyebrow">PLUCK</p><h3>短，像弹一下琴弦</h3><p>载入「拨弦」。保持一个音，手还没松，它就弱下去了。把持续音量 S 从 5% 调到 70%，重新按住，两次收尾有什么不同？</p><button type="button" data-preset="pluck">载入拨弦，去试听 ↑</button><details><summary>我该听到什么？</summary><p>两次起音同样快。第一次从峰值落到很低的音量；第二次会一直留着明显的声音，直到松键。想做更干的拨弦，也可以缩短 Release。</p></details></article>
+      <article><p class="eyebrow">PAD</p><h3>软，像声音慢慢浮起</h3><p>载入「铺底」。点「保持一个音」，数两拍再松开。把起音 A 从 0.85 秒缩到 0.01 秒，再弹一次。</p><button type="button" data-preset="pad">载入铺底，去试听 ↑</button><details><summary>我该听到什么？</summary><p>短起音一按就清楚，长起音让声音渐渐靠近。松键以后仍有尾音，因为你只改了 Attack；要减少重叠，再缩短 Release。</p></details></article>
+      <article><p class="eyebrow">BASS / LEAD</p><h3>稳的低音，或会唱的主奏</h3><p>载入「低音」，用四音听低音区的轮廓，再把截止频率从 620 Hz 提到 2000 Hz。换「主奏」并保持一个音，把颤音深度从 12 音分减到零。</p><button type="button" data-preset="bass">载入低音 ↑</button> <button type="button" data-preset="lead">载入主奏 ↑</button><details><summary>我该听到什么？</summary><p>低音的音高没变，更多高频让它更易听清。主奏去掉颤音后，音高停在原位。再切换目标为「截止频率」，慢速时能听见一明一暗。</p></details></article>
+    </div>
+    <details class="hardware-task"><summary>实机小考 · 一颗垫弹出两种触感</summary><p>接通上方的 C16 输入，载入「拨弦」。用同一颗垫轻敲、重敲各一次，观察力度值和响度是否一同升高。若数值总相同，检查 C16 的固定力度键 VEL 是否点亮。再换「铺底」，按住两拍才松手。能说出起音、松手尾音和力度各改变了什么，就完成了。</p></details>
+    <div class="blind"><div><p class="eyebrow">盲听 / A–B</p><h3>哪一个起音更慢？</h3><p>两个样本使用同一音高、波形和滤波。等声音结束，再听另一个。只比较声音出现的那一下。</p></div><div><div class="answer-row"><button type="button" data-sample="A">▶ 听 A</button><button type="button" data-sample="B">▶ 听 B</button><button type="button" id="shuffle">换题</button></div><div class="answer-row"><button type="button" data-answer="A">我选 A</button><button type="button" data-answer="B">我选 B</button></div><p role="status" id="blind-feedback">先听 A 和 B，再选答案。</p></div></div>
+  </section>
+  <section id="live" class="chapter">
+    <div class="chapter-head"><span class="eyebrow">03 / Ableton Live 12 Lite</span><h2>把音色交给 C16</h2><p>Live 12 Lite 自带双振荡器合成器 Drift。用一轨和一个旋钮做下面这段练习，记住自己调出的声音。</p></div>
+    <ol class="live-steps">
+      <li><div><h3>建一轨可以弹的 Drift</h3><p>打开一个练习用 Live Set。新建 MIDI 轨，在浏览器的 Instruments 中搜索 Drift，拖到轨道。用 USB 连好 C16，在 Live 设置的 Link, Tempo &amp; MIDI 页面打开 C16 输入端的 Track。轨道的 MIDI From 选择 C16 或 All Ins，监听选 Auto 并点亮该轨录音准备键。敲一颗打击垫，确认音轨电平有反应。</p></div></li>
+      <li><div><h3>用 Envelope 1 做拨弦</h3><p>从 Drift 的默认音色出发，留一只振荡器，另一只和 Noise 调低。选 Envelope 1，把 Attack 放在约 10 ms、Decay 约 250 ms、Sustain 调低、Release 约 120 ms。按同一颗垫、保持一拍。听完拨弦，把 Attack 加到约 800 ms，Sustain 提高，Release 拉长，改做慢起的铺底。</p></div></li>
+      <li><div><h3>给手边一个旋钮分配明暗</h3><p>仍在 Link, Tempo &amp; MIDI，把 C16 <strong>输入端</strong>的 Remote 打开。点 Live 右上角 MIDI，或按 <kbd>⌘ M</kbd>（Windows 为 <kbd>Ctrl M</kbd>）；点 Drift 滤波器上的 <strong>Freq</strong>，只转动 C16 上一个发送 CC 的可分配旋钮。映射列表出现通道和 CC 后退出 MIDI 模式。边按垫边慢转，屏幕上的 Freq 应跟着动。</p></div></li>
+      <li><div><h3>给演奏划一段好听的范围</h3><p>重新打开 MIDI 映射，在映射列表把 Freq 的 Min 和 Max 先缩至约 300 Hz 与 3500 Hz，退出后扫一遍。太暗就抬高下限，太刺耳就降低上限。把练习 Set 另存，保留下这次映射。要撤回时，在 MIDI 映射列表选中这条记录并删除。</p></div></li>
+      <li><div><h3>再加一层缓慢的运动</h3><p>在 Drift 的 LFO 选正弦和 Rate，速度约 0.5 Hz；将 LFO Amount 打开，在 Filter 区的 Freq Mod 选 LFO，并从小幅正值开始调。按住一颗垫四秒，听亮度能否起落两次。要做演奏中的静止段，把调制量拉回零。</p></div></li>
+    </ol>
+    <details class="trouble"><summary>打击垫能弹，旋钮映射没反应？</summary><p>先确认开启的是输入端的 Remote，然后重新进入 MIDI 映射，点可分配的蓝色参数，让旋钮从一端转到另一端。若记录显示的是 Note，先删除这条记录，再改用发送 CC 的旋钮。旋钮移动会发出控制消息，打击垫默认用于演奏音符。这个练习的改动保存在 Live Set 里。</p></details>
+    <p class="references">原厂资料 <a href="https://www.ableton.com/en/blog/discover-live-12-lites-best-new-features-with-seed-to-stage/">Lite 随附的 Drift</a> · <a href="https://www.ableton.com/en/live-manual/12/live-instrument-reference/#drift">Drift 乐器手册</a> · <a href="https://help.ableton.com/hc/en-us/articles/209774205-Live-s-MIDI-Settings">MIDI 输入设置</a> · <a href="https://www.ableton.com/en/live-manual/12/midi-and-key-remote-control/">MIDI 映射手册</a></p>
+  </section>
+  <section id="advanced" class="chapter">
+    <div class="chapter-head"><span class="eyebrow">04 / 双振荡器与自动化</span><h2>听见两个音之间的距离</h2><p>两个音高靠得很近时，波峰有时叠在一起，有时互相抵消。你会听见响度有规律地起伏，这就是拍频。</p></div>
+    <div class="beat-lab">
+      <div><h3>只移动第二个振荡器</h3><p>两个正弦波从 A 440 Hz 开始，音量相等。先在 0 音分试听，再移到 +4 和 +8 音分，轻数四秒内响起几次。每次试听持续八秒，滑块会即时生效。</p><button type="button" id="beat-play" class="blue-button" aria-pressed="false">▶ 试听拍频</button>
+      <div class="ctrl"><label for="beat-cents">第二振荡器失谐</label><output id="beat-value" for="beat-cents">0 音分</output><input type="range" id="beat-cents" min="0" max="16" value="0" step="0.5"></div></div>
+      <figure><figcaption>前四秒的理论响度轮廓</figcaption><svg viewBox="0 0 400 86" role="img" aria-label="等幅正弦波叠加后的响度起伏，横轴为零至四秒"><path d="M3 72H397 M3 10V72 M101 10V72 M200 10V72 M299 10V72 M397 10V72" stroke="#cdd4e0" fill="none"/><path id="beat-path" fill="none" stroke="#2646d1" stroke-width="2.4"/></svg><div class="beat-axis"><span>0 s</span><span>2 s</span><span>4 s</span></div><p id="beat-result"></p></figure>
+    </div>
+    <ol class="live-steps advanced-steps">
+      <li><div><h3>按耳朵从零复刻一个音色</h3><p>先听目标。回到试听台选择「原始锯齿」，动手调波形、滤波与包络。每次回来用同一音高、同一按键时长比较目标和自己的音色。判断三个细节：触键够不够快？按住一秒后还剩多少音量？松开后有没有拖尾？</p>
+      <div class="answer-row"><button type="button" id="target-play">▶ 听目标音色</button><button type="button" id="attempt-play">▶ 听我当前的音色</button><a href="#workbench">回试听台调音 ↑</a></div>
+      <details><summary>调好后打开，对照耳朵和参数</summary><p>目标是一颗偏暗的短拨弦。保留锯齿，截止频率约 1.4 kHz，无 LFO；起音约 10 ms，衰减约 220 ms，持续音量 8%，释音约 100 ms。对照时先听起落，再查明暗。响得久先降 Sustain，起音慢先降 Attack，声音刺耳再调低 Cutoff。</p></details></div></li>
+      <li><div><h3>在 Drift 留下一条四小节的轨迹</h3><p>在编曲视图新建四小节 MIDI 片段，设为 100 BPM、4/4，每拍放同一音高和力度。用 Drift 复刻刚才的短拨弦。点击轨道标题上方的自动化模式按钮，再点 Drift 的 Freq，让这条参数的包络出现在轨道上。</p><p>在包络线上设三个折点：第 1 小节开头约 600 Hz，第 3 小节开头约 3200 Hz，第 5 小节开头约 600 Hz。播放整段，前两小节逐渐明亮，后两小节重新收暗。若听不到变化，确认 Freq 在动，且「重新启用自动化」没有亮起。</p></div></li>
+      <li><div><h3>用回放验收</h3><p>保存练习 Set，再从第 1 小节回放，手离开 C16。第一拍和第 3 小节第一拍音高相同，但第 3 小节更亮；接近第 5 小节时，亮度应回到开头附近。关掉循环，将最长的空隙留给尾音，能听见明暗弧线和清楚的收尾，这一版就完成了。</p></div></li>
+    </ol>
+    <p class="references">原厂操作参考 <a href="https://www.ableton.com/en/live-manual/12/automation-and-editing-envelopes/">编曲自动化与折点</a></p>
+  </section>
+  <footer class="lab-foot"><a href="../index.html">← 回课程首页</a><a href="../studio/index.html">下一课 · 工作室 →</a></footer>
+</main>
+<script src="synth.js"></script>
+</body></html>
