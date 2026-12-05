@@ -18,7 +18,7 @@ async function sound(run){
     audio ||= new Context();
     await audio.resume();
     if(document.hidden || session!==generation)return;
-    bus=audio.createGain();bus.gain.value=.48;bus.connect(audio.destination);
+    bus=audio.createGain();bus.gain.value=.48;WebVolume.connect(bus);
     run(audio.currentTime+.03);
   }catch{ $('#audio-status').textContent='浏览器未开启声音。请在桌面 Chrome、Edge 或 Safari 中点试听。' }
 }

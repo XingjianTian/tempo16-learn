@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能听见的乐理 · C16 练习册</title><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theory.css"></head>
 <body><div class="shell"><header><a href="../index.html">← 课程目录</a><span>TempoPAD C16 / 乐理手册</span></header><main><p id="audio-status" role="status"></p>
-<div class="intro"><p class="kicker">听觉练习　/　随课查阅</p><h1>能听见的乐理</h1><p>一段音乐有三件事可以分别听：音落在什么时候、音与音隔多远、几个音放在一起有什么感觉。每次只改一件，比较前后两遍。</p>
+<div class="intro"><p class="kicker">听觉练习　/　随课查阅</p><h1>能听见的乐理</h1><p class="web-volume"><label for="web-volume">网页总音量</label> <input type="range" id="web-volume" min="0" max="100" value="35"> <output id="web-volume-value" for="web-volume">35%</output></p><p>一段音乐有三件事可以分别听：音落在什么时候、音与音隔多远、几个音放在一起有什么感觉。每次只改一件，比较前后两遍。</p>
 <nav aria-label="手册目录"><a href="#time">拍与细分</a><a href="#pitch">音高与音程</a><a href="#harmony">和弦与听辨</a><a href="#terms">操作词典</a></nav></div>
 <section id="time"><div class="chapter"><p class="kicker">节奏　/　打鼓时用</p><h2>一小节究竟有多少下？</h2><p>在 4/4 拍里，一小节有四个四分音符的时长。把每一拍平分成四份，就得到 16 个可以落音的位置。即使只敲一次底鼓，时间也会走完这一小节。</p></div>
 <div class="lab"><div class="bar-head"><h3>同一个速度，三种密度</h3><label>速度 <select id="bpm"><option>60</option><option selected>80</option><option>100</option><option>120</option></select> BPM</label></div><div class="toggles" role="group" aria-label="选择时值"><button data-div="1" aria-pressed="true">四分音符</button><button data-div="2" aria-pressed="false">八分音符</button><button data-div="4" aria-pressed="false">十六分音符</button></div><div id="timegrid" class="timegrid" aria-label="一小节四拍的十六个时间位置"></div>
@@ -21,4 +21,5 @@
 <dt>节拍量化 / Quantize</dt><dd>把已经录下的音符向拍点拉近。在军鼓靠后一点更好听时，可以只修明显失误的几下，保留其他位置与轻重。</dd>
 <dt>琶音 / Arpeggio</dt><dd>把和弦的音先后弹出来。先按「先分解，再合奏」，再在 C16 上按 PAD 1、5、8；试着先轮流按，再同时按。</dd>
 <dt>切分 / Syncopation</dt><dd>让弱拍或拍与拍之间受到强调。试着把原来第 3 拍的底鼓提前一格到「2 a」，第 3 拍留空，注意身体怎样期待那个重拍。</dd></dl></section>
-</main><footer><a href="../index.html">← 课程首页</a><a href="../piano/index.html">回钢琴页演奏 →</a><a href="https://learningmusic.ableton.com/zh-Hans/" target="_blank" rel="noopener">Ableton Learning Music ↗</a></footer></div><script src="theory.js"></script></body></html>
+</main><footer><a href="../index.html">← 课程首页</a><a href="../piano/index.html">回钢琴页演奏 →</a><a href="https://learningmusic.ableton.com/zh-Hans/" target="_blank" rel="noopener">Ableton Learning Music ↗</a></footer></div><script src="../web-volume.js" defer></script>
+<script src="theory.js" defer></script></body></html>

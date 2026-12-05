@@ -120,7 +120,7 @@ async function ensureAudio(ticket) {
       limiter.ratio.value=8;
       analyser=audio.createAnalyser();
       analyser.fftSize=samples.length;
-      master.connect(limiter).connect(analyser).connect(audio.destination);
+      master.connect(limiter).connect(analyser); WebVolume.connect(analyser);
     }
     if (audio.state !== 'running') await audio.resume();
     return ticket === audition && !document.hidden;

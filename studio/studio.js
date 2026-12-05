@@ -133,7 +133,7 @@
       await audio.resume();
       const master = audio.createGain();
       master.gain.value = 0.58;
-      master.connect(audio.destination);
+      WebVolume.connect(master);
       const buses = enabled.map(row => row.map(on => {
         const gain = audio.createGain();
         gain.gain.value = on ? 1 : 0;

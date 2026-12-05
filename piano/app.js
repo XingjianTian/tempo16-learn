@@ -34,7 +34,7 @@ function readyAudio() {
     master = ctx.createDynamicsCompressor();
     master.threshold.value = -14;
     master.ratio.value = 6;
-    master.connect(ctx.destination);
+    WebVolume.connect(master);
     const wave = amps => ctx.createPeriodicWave(new Float32Array(amps.length), new Float32Array(amps));
     bodyWave = wave([0,1,.39,.15,.075,.026,.015]);
     brightWave = wave([0,.08,.15,.55,.35,.31,.19,.12,.09,.055,.035,.028]);
@@ -42,23 +42,12 @@ function readyAudio() {
   if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
   return ctx;
 }
-const practiceVolume = document.getElementById('practice-volume');
-function practiceVolumeGain() {
-  const position = Number(practiceVolume.value);
-  return position === 0 ? 0 : 10 ** ((position - 100) * 0.6 / 20);
-}
-const updatePracticeVolume = () => {
-  const value = practiceVolume.value + '%';
-  practiceVolume.setAttribute('aria-valuetext', value);
-  document.getElementById('practice-volume-value').value = value;
-};
-practiceVolume.addEventListener('input', updatePracticeVolume);
-function voice(note, velocity, example) {
+function voice(note, velocity) {
   const audio = readyAudio();
   if (!audio) return null;
   const t = audio.currentTime, hz = 440 * 2 ** ((note-69)/12), v = velocity/127;
   const gain = audio.createGain();
-  gain.gain.value=example ? 1 : practiceVolumeGain();
+  gain.gain.value=1;
   gain.connect(master);
   const oscillators=[];
   let remaining=3;
@@ -104,7 +93,7 @@ function stopNotes() { for(const id of [...active.keys()])release(id,true); }
 function play(id,note,velocity=90,example=false) {
   if(!example && demoRunning)stopDemo();
   release(id,true);
-  active.set(id,{note,end:voice(note,velocity,example)});
+  active.set(id,{note,end:voice(note,velocity)});
   if(id.startsWith('midi/'))byId('midi-msg').textContent='真机输入 · '+label(note)+' · MIDI '+note+' · 力度 '+velocity+' / 127';
   drawHeld();
   if(!example)checkNotes();

@@ -83,7 +83,7 @@
         audio = new (window.AudioContext || window.webkitAudioContext)();
         master = audio.createGain();
         master.gain.value = .35;
-        master.connect(audio.destination);
+        WebVolume.connect(master);
       }
       if (audio.state !== 'running') await audio.resume();
       return epoch === audioEpoch && audio.state === 'running' && !document.hidden;
@@ -160,28 +160,16 @@
     physicalSources.clear();
   }
   $('#midi-quiet').addEventListener('change',() => { if ($('#midi-quiet').checked) mutePhysical(); });
-  const practiceVolume = document.getElementById('practice-volume');
-  function practiceVolumeGain() {
-    const position = Number(practiceVolume.value);
-    return position === 0 ? 0 : 10 ** ((position - 100) * 0.6 / 20);
-  }
-  const updatePracticeVolume = () => {
-    const value = practiceVolume.value + '%';
-    practiceVolume.setAttribute('aria-valuetext', value);
-    document.getElementById('practice-volume-value').value = value;
-  };
-  practiceVolume.addEventListener('input', updatePracticeVolume);
   async function audition(row, physical = null) {
-    const volume = practiceVolumeGain();
     if (physical) {
       if (!$('#midi-quiet').checked && audio?.state === 'running') {
-        const source = hit(row,1,audio.currentTime,volume * (.16 + .84 * physical.velocity / 127));
+        const source = hit(row,1,audio.currentTime,.16 + .84 * physical.velocity / 127);
         physicalSources.add(source);
         source.addEventListener('ended',() => physicalSources.delete(source),{once:true});
       }
     } else {
       if (!(await unlock())) return;
-      hit(row,1,audio.currentTime,volume);
+      hit(row,1);
     }
     if (mystery >= 0) {
       if (mystery === row) {
